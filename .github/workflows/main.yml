@@ -13,7 +13,7 @@ jobs:
     - name: 1. Descargar Código
       uses: actions/checkout@v4
 
-    - name: 2. Instalar Java 17 (Necesario para Android)
+    - name: 2. Instalar Java 17
       uses: actions/setup-java@v4
       with:
         distribution: 'temurin'
@@ -29,13 +29,13 @@ jobs:
         python -m pip install --upgrade pip
         pip install flet mysql-connector-python reportlab
 
-    - name: 5. Cocinar APK (Modo Automático)
-      # AQUÍ ESTABA EL ERROR. Agregamos "--yes" para que no pregunte nada.
+    - name: 5. Cocinar APK
       run: |
         flet build apk --verbose --yes
 
-    - name: 6. Subir el Archivo Final
+    - name: 6. Encontrar y Subir APK
       uses: actions/upload-artifact@v4
       with:
         name: app-release
-        path: build/app/outputs/flutter-apk/app-release.apk
+        # EL CAMBIO MÁGICO: Busca el APK donde quiera que se haya guardado
+        path: '**/*.apk'
